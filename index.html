@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قايمة — من لستة واتساب لقايمة أسعار نضيفة</title>
+  <meta name="description" content="تلزق قايمة أسعار مكتوبة بالعامية زي ما هي من واتساب، وتطلع منها قايمة منظمة: المنتج، الكلمات البديلة، السعر، الوحدة — جاهزة للبوت.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">ق</span>
+      <div>
+        <h1>قايمة</h1>
+        <p>من لستة مكتوبة بالعامية على واتساب، لقايمة أسعار منظمة جاهزة للبوت</p>
+      </div>
+    </div>
+    <a class="repo" href="https://github.com/zero-wabot/qayma">الكود</a>
+  </header>
+
+  <main>
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2>القايمة زي ما هي</h2>
+        <div class="actions">
+          <button id="sample" class="ghost">جرّب مثال</button>
+          <button id="clear" class="ghost">مسح</button>
+        </div>
+      </div>
+      <textarea id="input" spellcheck="false" placeholder="كشري كبير ٤٥&#10;بيبسي (ببسي، كولا) ازازة ١٥&#10;رز بلبن - ٢٠&#10;المشروبات:&#10;عصير مانجو ٢٥"></textarea>
+      <button id="parse" class="primary">حلّل القايمة</button>
+      <p class="hint">بيقرا الأرقام العربي (٤٥) والإنجليزي (45)، والجنيه، والوحدات (كيلو، ازازة، طبق)، والكلمات البديلة بين الأقواس، وعناوين الأقسام اللي بتنتهي بنقطتين.</p>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="panel-head">
+        <h2>القايمة النضيفة</h2>
+        <div class="actions">
+          <button id="copy-json" class="ghost">انسخ JSON</button>
+          <button id="copy-csv" class="ghost">نزّل CSV</button>
+        </div>
+      </div>
+
+      <div id="stats" class="stats"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>المنتج</th>
+            <th>كلمات بديلة</th>
+            <th>السعر</th>
+            <th>الوحدة</th>
+            <th>القسم</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+
+      <p id="empty" class="empty">لسه مفيش حاجة. الزق قايمة، أو اضغط «جرّب مثال».</p>
+
+      <div id="review" hidden>
+        <h3>محتاج مراجعة <span class="hint">(سطور من غير سعر واضح — متصدّرة للبوت)</span></h3>
+        <ul id="review-list"></ul>
+      </div>
+
+      <p id="status" class="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>قايمة بتشتغل كلها في المتصفح: مفيش سيرفر، مفيش حساب، والقايمة مش بتطلع من الجهاز.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
